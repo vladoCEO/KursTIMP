@@ -4,3 +4,4 @@ vcalc
 # журнал работы
 *.log
 tests
+func_results.txt
