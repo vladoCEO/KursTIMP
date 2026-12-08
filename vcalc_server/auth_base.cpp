@@ -1,3 +1,11 @@
+/**
+ * @file auth_base.cpp
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация базы клиентов
+ */
 #include "auth_base.h"
 #include "errors.h"
 #include <fstream>

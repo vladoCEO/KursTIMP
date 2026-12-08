@@ -1,3 +1,11 @@
+/**
+ * @file calculator.cpp
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация вычисления произведения значений вектора
+ */
 #include "calculator.h"
 
 int32_t Calculator::product(const int32_t* data, size_t n)

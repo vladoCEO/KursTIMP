@@ -1,3 +1,11 @@
+/**
+ * @file server.cpp
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация сетевой части сервера
+ */
 #include "server.h"
 #include "authenticator.h"
 #include "calculator.h"
@@ -11,15 +19,25 @@
 #include <memory>
 
 namespace {
-constexpr int timeoutSec = 180;    // таймаут приема
-constexpr size_t saltLen = 16;     // длина SALT16
-constexpr size_t hashLen = 32;     // длина MD5 в hex
+constexpr int timeoutSec = 180; ///< таймаут приема данных, секунд
+constexpr size_t saltLen = 16;  ///< длина SALT16, символов
+constexpr size_t hashLen = 32;  ///< длина хеша MD5 в шестнадцатеричном виде, символов
 
+/** @brief Текст системной ошибки
+ *  @param [in] what Название операции
+ *  @return Строка вида "операция: описание ошибки"
+ */
 std::string sysErr(const std::string& what)
 {
     return what + ": " + std::strerror(errno);
 }
 
+/** @brief Отправка данных клиенту
+ *  @param [in] s Сокет
+ *  @param [in] data Указатель на данные
+ *  @param [in] size Размер данных в байтах
+ *  @throw NetworkError при ошибке отправки
+ */
 // MSG_NOSIGNAL - чтобы разрыв соединения клиентом не убивал сервер сигналом SIGPIPE
 void sendAll(int s, const void* data, size_t size)
 {
@@ -30,6 +48,12 @@ void sendAll(int s, const void* data, size_t size)
         throw NetworkError("send: incomplete data sent");
 }
 
+/** @brief Прием данных от клиента
+ *  @param [in] s Сокет
+ *  @param [out] data Указатель на буфер для данных
+ *  @param [in] size Количество байт, которое надо принять
+ *  @throw NetworkError при ошибке или неполном приеме
+ */
 // MSG_WAITALL - ждать все запрошенные байты (большие блоки приходят частями)
 void recvAll(int s, void* data, size_t size)
 {

@@ -1,3 +1,11 @@
+/**
+ * @file main.cpp
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Главная функция сервера (вариант 46: MD5, произведение, int32_t, соль формирует клиент)
+ */
 #include "auth_base.h"
 #include "errors.h"
 #include "interface.h"
@@ -5,6 +13,11 @@
 #include "server.h"
 #include <iostream>
 
+/** @brief Главная функция
+ *  @param [in] argc Количество параметров командной строки
+ *  @param [in] argv Параметры командной строки
+ *  @return 0 - успех, 1 - ошибка в параметрах, 2 - прочие ошибки
+ */
 int main(int argc, const char** argv)
 {
     try {

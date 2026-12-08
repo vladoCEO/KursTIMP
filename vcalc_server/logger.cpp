@@ -1,3 +1,11 @@
+/**
+ * @file logger.cpp
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация журнала работы
+ */
 #include "logger.h"
 #include "errors.h"
 #include <ctime>

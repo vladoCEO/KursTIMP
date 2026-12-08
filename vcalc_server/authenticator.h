@@ -1,12 +1,31 @@
+/**
+ * @file authenticator.h
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Проверка хеша аутентификации (MD5)
+ */
 #pragma once
 #include <string>
 
-// Аутентификация: HASH = MD5(SALT16 + PASSWORD) в шестнадцатеричном виде
+/** @brief Функции аутентификации
+ *  @details Хеш вычисляется как MD5(SALT16 + PASSWORD) и записывается
+ *  в шестнадцатеричном виде. Соль формирует клиент.
+ */
 class Authenticator {
 public:
-    // строка состоит только из шестнадцатеричных цифр?
+    /** @brief Проверка, что строка состоит из шестнадцатеричных цифр
+     *  @param [in] s Проверяемая строка
+     *  @return true, если все символы - шестнадцатеричные цифры
+     */
     static bool isHex(const std::string& s);
-    // проверка хеша, полученного от клиента
+    /** @brief Проверка хеша, полученного от клиента
+     *  @param [in] salt16 Соль (16 шестнадцатеричных цифр)
+     *  @param [in] password Пароль клиента из базы
+     *  @param [in] hash16 Хеш от клиента (32 шестнадцатеричные цифры)
+     *  @return true, если хеш верный
+     */
     static bool verify(const std::string& salt16,
                        const std::string& password,
                        const std::string& hash16);

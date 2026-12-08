@@ -15,7 +15,7 @@
 #include "logger.h"
 #include "errors.h"
 
-// Модуль interface
+// ===== Модуль interface =====
 
 // сценарий тестирования справки
 SUITE(HelpTest)
@@ -95,7 +95,7 @@ SUITE(ExceptionTest)
     }
 }
 
-// Модуль calculator
+// ===== Модуль calculator =====
 
 // вспомогательная функция: произведение значений вектора
 static int32_t calc(std::vector<int32_t> v)
@@ -122,7 +122,7 @@ SUITE(CalculatorTest)
     }
 }
 
-//  Модуль auth_base
+// ===== Модуль auth_base =====
 
 #define BASE_FILE "test_base.conf"
 
@@ -169,7 +169,7 @@ SUITE(AuthBaseTest)
     }
 }
 
-// Модуль authenticator
+// ===== Модуль authenticator =====
 
 // тестовые значения; хеш получен командой
 // echo -n '4F9C429F5C6884DBP@ssW0rd' | openssl md5
@@ -196,7 +196,7 @@ SUITE(AuthenticatorTest)
     }
 }
 
-//  Модуль logger
+// ===== Модуль logger =====
 
 #define LOG_FILE "test.log"
 

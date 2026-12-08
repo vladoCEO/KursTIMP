@@ -1,10 +1,19 @@
+/**
+ * @file authenticator.cpp
+ * @author Урусов В.Э.
+ * @version 1.0
+ * @date 07.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация проверки хеша (MD5, библиотека Crypto++)
+ */
 #define CRYPTOPP_ENABLE_NAMESPACE_WEAK 1 // нужно для Weak::MD5
 #include "authenticator.h"
 #include <algorithm>
+#include <cctype>
 #include <cryptopp/hex.h>
 #include <cryptopp/md5.h>
 #include <cryptopp/filters.h>
-#include <cctype>
+
 namespace CPP = CryptoPP;
 
 bool Authenticator::isHex(const std::string& s)
